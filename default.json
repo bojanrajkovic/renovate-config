@@ -27,6 +27,12 @@
       "pinDigests": false
     },
     {
+      "description": "Keep version ranges for Cargo dev-dependencies. best-practices pins dev dependencies to exact versions, but Cargo.lock already locks the versions that CI builds, and an exact requirement is unusual in a Cargo.toml",
+      "matchManagers": ["cargo"],
+      "matchDepTypes": ["dev-dependencies"],
+      "rangeStrategy": "bump"
+    },
+    {
       "description": "Pinning a digest changes no resolved version, so it automerges once CI is green. best-practices opens these for every unpinned image",
       "matchUpdateTypes": ["pin", "pinDigest"],
       "automerge": true
