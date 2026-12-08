@@ -29,7 +29,8 @@ Rules in the consumer come after the preset's, so they win on conflict.
 ## What `default` does
 
 - Starts from `config:best-practices`: image digests are pinned, dev dependencies are pinned to
-  exact versions, and lockfiles refresh weekly.
+  exact versions, and lockfiles refresh weekly. Cargo dev-dependencies keep their version ranges,
+  because `Cargo.lock` already locks them.
 - Commit types follow Renovate's default: production dependencies are `fix(deps)`, everything else
   is `chore(deps)`. A repo that wants updates to wait for the next release overrides it.
 - Minor, patch and digest updates automerge. Node.js majors and 0.x minors don't.
